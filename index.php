@@ -3,14 +3,14 @@
 require __DIR__ . '/vendor/autoload.php';
 
 use App\Entity\DTO\CommandeDTO;
-use App\Model\CommandeRepository;
+use App\Service\CommandeService;
 
 $dto = new CommandeDTO(
-    prixFinal: 5000,
-    reductionAppliquee: true,
+    prixInitial: 5000,
+    codePromo: 'PROMO10',
 );
 
-$repository = new CommandeRepository();
-$id = $repository->insertCommande($dto);
+$service = CommandeService::getInstance();
+$id = $service->passerCommande($dto);
 
 echo "Commande enregistrée ";

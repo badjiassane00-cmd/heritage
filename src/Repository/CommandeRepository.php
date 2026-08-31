@@ -3,7 +3,7 @@
 namespace App\Model;
 
 use App\Core\Database;
-use App\Entity\DTO\CommandeDTO;
+use App\Entity\Commande;
 
 class CommandeRepository
 {
@@ -14,15 +14,15 @@ class CommandeRepository
         $this->database = new Database();
     }
 
-    public function insertCommande(CommandeDTO $dto): int
+    public function insertCommande(Commande $commande): int
     {
         $sql = 'INSERT INTO commande (prix_final, reduction_appliquee)
                 VALUES (:prix_final, :reduction_appliquee)
                 RETURNING id';
 
         $result = $this->database->executeQuery($sql, [
-            'prix_final' => $dto->prixFinal,
-            'reduction_appliquee' => $dto->reductionAppliquee,
+            'prix_final' => $commande->getPrixFinal(),
+            'reduction_appliquee' => $commande->isReductionAppliquee(),
         ]);
 
         return (int) $result->id;
