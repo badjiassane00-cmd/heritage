@@ -1,0 +1,19 @@
+{
+    "name": "assane/lundi_31",
+    "autoload": {
+        "psr-4": {
+            "App\\Model\\": "src/Repository/",
+            "App\\Core\\": "src/Core/",
+            "App\\Http\\": "src/Controller/",
+            "App\\Service\\": "src/Service/",
+            "App\\Entity\\": "src/Entity/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Ton Prenom Nom",
+            "email": "ton@email.com"
+        }
+    ],
+    "require": {}
+}
