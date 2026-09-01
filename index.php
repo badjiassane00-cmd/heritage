@@ -1,16 +1,13 @@
 <?php
 
-require __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/vendor/autoload.php';
 
-use App\Entity\DTO\CommandeDTO;
-use App\Service\CommandeService;
+use App\Http\CommandeController;
 
-$dto = new CommandeDTO(
-    prixInitial: 5000,
-    codePromo: 'PROMO10',
-);
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $controller = CommandeController::getInstance();
+    echo $controller->enregistrer($_POST);
+    exit;
+}
 
-$service = CommandeService::getInstance();
-$id = $service->passerCommande($dto);
-
-echo "Commande enregistrée ";
+require __DIR__ . '/src/View/commande_form.html.php';

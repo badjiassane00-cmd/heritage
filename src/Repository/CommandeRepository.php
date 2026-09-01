@@ -3,28 +3,32 @@
 namespace App\Model;
 
 use App\Core\Database;
+use App\Core\SingletonTrait;
 use App\Entity\Commande;
 
 class CommandeRepository
 {
+    use SingletonTrait;
+
     private Database $database;
 
-    public function __construct()
+    private function __construct()
     {
         $this->database = new Database();
     }
 
     public function insertCommande(Commande $commande): int
     {
-        $sql = 'INSERT INTO commande (prix_final, reduction_appliquee)
-                VALUES (:prix_final, :reduction_appliquee)
+        $sql = 'INSERT INTO commandes (prix_initial, prix_final, reduction_appliquee)
+                VALUES (:prix_initial, :prix_final, :reduction_appliquee)
                 RETURNING id';
 
-        $result = $this->database->executeQuery($sql, [
-            'prix_final' => $commande->getPrixFinal(),
-            'reduction_appliquee' => $commande->isReductionAppliquee(),
+        $id = $this->database->executeUpdate($sql, [
+            ':prix_initial' => $commande->getPrixInitial(),
+            ':prix_final' => $commande->getPrixFinal(),
+            ':reduction_appliquee' => $commande->isReductionAppliquee(),
         ]);
 
-        return (int) $result->id;
+        return (int) $id;
     }
 }
